@@ -18,6 +18,7 @@ public class Frame extends javax.swing.JFrame {
      */
     public Frame() {
         initComponents();
+        icongato.setVisible(false); // al inicio ocultamos la imagen
         
          // Fondo del panel
         jPanel1.setBackground(new Color(230, 240, 255));
@@ -46,7 +47,7 @@ public class Frame extends javax.swing.JFrame {
             }
         });
 
-        // 📌 Etiqueta para el mensaje
+        //  Etiqueta para el mensaje
         jLabel3.setFont(new Font("Segoe UI", Font.ITALIC, 14));
         jLabel3.setForeground(new Color(153, 0, 76));
     }
@@ -66,6 +67,7 @@ public class Frame extends javax.swing.JFrame {
         jTextField1 = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
+        icongato = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -86,12 +88,14 @@ public class Frame extends javax.swing.JFrame {
             }
         });
 
+        icongato.setIcon(new javax.swing.ImageIcon("C:\\Users\\Jaseth\\OneDrive - Universidad Tecnológica de Panamá\\Software V\\trabajo grupal 1\\TrabajoGrupal1\\src\\main\\java\\Imagen\\imagencat.jpg")); // NOI18N
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap(47, Short.MAX_VALUE)
+                .addContainerGap(74, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -105,7 +109,10 @@ public class Frame extends javax.swing.JFrame {
                         .addGap(35, 35, 35))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 247, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(71, 71, 71))))
+                        .addGap(71, 71, 71))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(icongato)
+                        .addGap(112, 112, 112))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -120,7 +127,9 @@ public class Frame extends javax.swing.JFrame {
                 .addComponent(jButton1)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(111, Short.MAX_VALUE))
+                .addGap(29, 29, 29)
+                .addComponent(icongato)
+                .addContainerGap(59, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -131,7 +140,7 @@ public class Frame extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -142,11 +151,13 @@ public class Frame extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        String nombre = jTextField1.getText();
+        String nombre = jTextField1.getText(); // capturamos el textfield para poner el nombre del usuario
         if (nombre.isEmpty()) {
             jLabel3.setText(" Por favor, escriba su nombre.");
+            icongato.setVisible(false); // ocultamos la imagen si no escribe nombre
         } else {
-            jLabel3.setText(" Hola " + nombre + "Bienvenido a mi primer GUI.");
+            jLabel3.setText(" ¡Hola " + nombre + "! Bienvenido a mi primer GUI."); 
+            icongato.setVisible(true); // mostramos la imagen al saludar
         }
     }//GEN-LAST:event_jButton1ActionPerformed
 
@@ -186,6 +197,7 @@ public class Frame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel icongato;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
